@@ -2,7 +2,7 @@ import { defineEventHandler, type H3Event, readBody } from 'h3';
 
 export default defineEventHandler(async (event) => {
     const { values, custom } = await readBody(event);
-    const { username, password, hookUrl, punchoutUrl } = values;
+    const { username, password, returnUrl, punchoutUrl } = values;
 
     if (!punchoutUrl || !username || !password) {
         return {
@@ -14,7 +14,7 @@ export default defineEventHandler(async (event) => {
     const form = new FormData();
     form.append('USERNAME', username);
     form.append('PASSWORD', password);
-    form.append('HOOK_URL', hookUrl || getLocalHookUrl(event));
+    form.append('HOOK_URL', returnUrl || getLocalHookUrl(event));
 
     // standard fields
     form.append('~OkCode', "ADDI");
